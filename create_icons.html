@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Icons</title>
+</head>
+<body>
+    <h1>Icon Generator for Auto Shift Finder Extension</h1>
+    <p>This page will generate the required icon files for the Chrome extension.</p>
+    
+    <canvas id="icon16" width="16" height="16"></canvas>
+    <canvas id="icon48" width="48" height="48"></canvas>
+    <canvas id="icon128" width="128" height="128"></canvas>
+    
+    <br><br>
+    <button onclick="generateIcons()">Generate Icons</button>
+    <button onclick="downloadIcons()">Download Icons</button>
+    
+    <script>
+        function generateIcons() {
+            const sizes = [16, 48, 128];
+            
+            sizes.forEach(size => {
+                const canvas = document.getElementById(`icon${size}`);
+                const ctx = canvas.getContext('2d');
+                
+                // Clear canvas
+                ctx.clearRect(0, 0, size, size);
+                
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#667eea');
+                gradient.addColorStop(1, '#764ba2');
+                
+                // Draw background
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+                
+                // Draw search icon
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = Math.max(1, size / 16);
+                ctx.lineCap = 'round';
+                
+                // Search circle
+                const centerX = size * 0.4;
+                const centerY = size * 0.4;
+                const radius = size * 0.25;
+                
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                ctx.stroke();
+                
+                // Search handle
+                const handleX = centerX + radius * 0.7;
+                const handleY = centerY + radius * 0.7;
+                const handleLength = size * 0.3;
+                
+                ctx.beginPath();
+                ctx.moveTo(handleX, handleY);
+                ctx.lineTo(handleX + handleLength, handleY + handleLength);
+                ctx.stroke();
+                
+                // Draw small dot in center
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, size * 0.05, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+        
+        function downloadIcons() {
+            const sizes = [16, 48, 128];
+            
+            sizes.forEach(size => {
+                const canvas = document.getElementById(`icon${size}`);
+                const link = document.createElement('a');
+                link.download = `icon${size}.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+        
+        // Generate icons on page load
+        window.onload = generateIcons;
+    </script>
+</body>
+</html>
